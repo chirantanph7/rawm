@@ -1,5 +1,7 @@
 # RAWM: Retrieval-Augmented World Models (CS F469 project)
 
+**Live demo:** [RAWM Rollout Explorer](https://claude.ai/artifact/VigcdUth9HtecJ4FbwZpgk): step through real test rollouts (true path vs base model vs retrieval) on normal and unseen physics. Source in `demo/` (`python demo/export_demo.py` regenerates `demo/rollouts.json`). **Paper:** `paper/main.pdf`. **Poster:** `paper/poster_preview.png`.
+
 A world model predicts how a scene will move. Ours first **retrieves past
 experiences whose dynamics resemble the current episode** from an episodic
 memory, then uses them to correct its prediction, the way RAG does for text.
