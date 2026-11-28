@@ -1,0 +1,5 @@
+checkpoints/ra_self_10k_s0.pt: vs base -3.3% [-5.8%, -0.7%]
+checkpoints/ra_self_10k_s1.pt: vs base -3.7% [-6.1%, -1.1%]
+checkpoints/ra_memory_10k_s0.pt (checkpoints/setkey_adapt300.pt): vs base -14.1% [-16.0%, -12.2%]
+   memory vs self (ra_self_10k_s0.pt): -11.1% [-13.6%, -8.5%]
+   memory vs self (ra_self_10k_s1.pt): -10.8% [-13.3%, -8.1%]

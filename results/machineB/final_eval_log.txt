@@ -1,0 +1,30 @@
+mean head, key seed 0 {'learned': '-14.5%', 'random': '-0.8%', 'oracle': '-20.5%'}
+attn head, key seed 0 {'learned': '-13.4%', 'random': '-0.4%', 'oracle': '-18.2%'}
+mean head, key seed 1 {'learned': '-10.4%', 'random': '-1.4%', 'oracle': '-19.2%'}
+attn head, key seed 1 {'learned': '-7.6%', 'random': '-0.8%', 'oracle': '-17.0%'}
+mean head, key seed 2 {'learned': '-6.3%', 'random': '-1.4%', 'oracle': '-18.9%'}
+attn head, key seed 2 {'learned': '-7.9%', 'random': '-0.4%', 'oracle': '-21.4%'}
+mean head, key seed 3 {'learned': '-9.6%', 'random': '-2.9%', 'oracle': '-19.5%'}
+attn head, key seed 3 {'learned': '-8.9%', 'random': '-0.8%', 'oracle': '-20.5%'}
+mean head, key seed 4 {'learned': '-10.8%', 'random': '-0.9%', 'oracle': '-14.4%'}
+attn head, key seed 4 {'learned': '-9.5%', 'random': '-1.2%', 'oracle': '-15.5%'}
+self head ra_self_seed0.pt {'learned': '-10.0%'}
+self head ra_self_seed1.pt {'learned': '-6.7%'}
+self head ra_self_seed2.pt {'learned': '-7.8%'}
+SUMMARY {
+ "mean head": {
+  "mean": -0.10328013896942138,
+  "std": 0.026213129343037007,
+  "n": 5
+ },
+ "attn head": {
+  "mean": -0.09492807388305664,
+  "std": 0.02083519745862838,
+  "n": 5
+ },
+ "self head": {
+  "mean": -0.08174453179041545,
+  "std": 0.013636226000113782,
+  "n": 3
+ }
+}

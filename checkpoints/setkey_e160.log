@@ -1,0 +1,36 @@
+10000 episodes, informative windows 0.80
+ep  0 infonce=5.550 in-batch top1=0.004 | 17s
+ep  5 infonce=5.074 in-batch top1=0.016 | 104s
+ep 10 infonce=4.465 in-batch top1=0.052 | 193s
+ep 15 infonce=3.745 in-batch top1=0.128 | 285s
+ep 20 infonce=3.291 in-batch top1=0.199 | 352s
+ep 25 infonce=3.003 in-batch top1=0.253 | 441s
+ep 30 infonce=2.715 in-batch top1=0.313 | 572s
+ep 35 infonce=2.536 in-batch top1=0.352 | 716s
+ep 40 infonce=2.388 in-batch top1=0.390 | 856s
+ep 45 infonce=2.242 in-batch top1=0.424 | 939s
+ep 50 infonce=2.122 in-batch top1=0.458 | 995s
+ep 55 infonce=2.028 in-batch top1=0.479 | 1046s
+ep 60 infonce=1.944 in-batch top1=0.501 | 1097s
+ep 65 infonce=1.880 in-batch top1=0.523 | 1147s
+ep 70 infonce=1.821 in-batch top1=0.540 | 1201s
+ep 75 infonce=1.745 in-batch top1=0.563 | 1272s
+ep 80 infonce=1.674 in-batch top1=0.581 | 1333s
+ep 85 infonce=1.619 in-batch top1=0.599 | 1387s
+ep 90 infonce=1.591 in-batch top1=0.609 | 1440s
+ep 95 infonce=1.536 in-batch top1=0.623 | 1493s
+ep 100 infonce=1.494 in-batch top1=0.633 | 1545s
+ep 105 infonce=1.476 in-batch top1=0.642 | 1597s
+ep 110 infonce=1.417 in-batch top1=0.659 | 1647s
+ep 115 infonce=1.403 in-batch top1=0.663 | 1697s
+ep 120 infonce=1.360 in-batch top1=0.677 | 1748s
+ep 125 infonce=1.332 in-batch top1=0.686 | 1797s
+ep 130 infonce=1.321 in-batch top1=0.688 | 1847s
+ep 135 infonce=1.314 in-batch top1=0.693 | 1896s
+ep 140 infonce=1.279 in-batch top1=0.702 | 1946s
+ep 145 infonce=1.294 in-batch top1=0.697 | 1996s
+ep 150 infonce=1.272 in-batch top1=0.703 | 2045s
+ep 155 infonce=1.273 in-batch top1=0.704 | 2094s
+ep 159 infonce=1.258 in-batch top1=0.705 | 2134s
+saved checkpoints/setkey_e160.pt
+DONE

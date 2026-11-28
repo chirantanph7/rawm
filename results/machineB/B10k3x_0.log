@@ -1,0 +1,11 @@
+memory: 425827 indexed windows, stage-1 cache built in 69s
+ep  0 loss=0.05236 | 708s
+ep  1 loss=0.05067 | 43679s
+ep  2 loss=0.04966 | 44372s
+ep  3 loss=0.04671 | 44848s
+ep  4 loss=0.04657 | 45297s
+ep  5 loss=0.04589 | 45736s
+ep  6 loss=0.04480 | 46177s
+ep  7 loss=0.04359 | 46615s
+ep  8 loss=0.04356 | 47068s
+saved checkpoints/ra_mem_B10k3x_key0.pt

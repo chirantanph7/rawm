@@ -1,0 +1,12 @@
+80-ep key, head seed 0       learned -11.0% [-15.2%, -6.8%]  random -0.2% [-3.2%, +2.7%]  oracle -15.4% [-19.0%, -11.7%]
+80-ep key, head seed 1       learned -12.3% [-16.4%, -8.1%]  random +0.1% [-2.9%, +3.2%]  oracle -15.9% [-19.8%, -11.8%]
+80-ep key, head seed 2       learned -11.5% [-15.5%, -7.5%]  random +0.0% [-2.9%, +3.0%]  oracle -13.3% [-17.4%, -9.3%]
+head m=32 n_ev=128           learned -12.9% [-17.1%, -8.6%]  random -3.7% [-6.8%, -0.5%]  oracle -17.5% [-21.7%, -13.4%]
+head 30 ep H=20              learned -15.8% [-20.2%, -11.0%]  random -0.8% [-4.6%, +3.1%]  oracle -17.1% [-21.3%, -12.7%]
+  output = torch._nested_tensor_from_mask(
+head attention evidence      learned -10.9% [-14.9%, -6.9%]  random -1.0% [-3.7%, +1.7%]  oracle -13.9% [-17.4%, -10.3%]
+head trained 50/50 oracle    learned -10.6% [-14.9%, -6.2%]  random +1.0% [-2.0%, +3.9%]  oracle -14.5% [-18.8%, -10.3%]
+head trained on oracle       learned -8.7% [-13.2%, -4.1%]  random +1.9% [-1.5%, +5.3%]  oracle -16.1% [-20.2%, -12.0%]
+both, shared pooling         learned -11.5% [-15.5%, -7.2%]  random -7.5% [-11.3%, -3.9%]  oracle -12.6% [-16.8%, -8.4%]
+both, split pooling          learned -8.4% [-12.8%, -3.8%]  random -2.8% [-6.2%, +0.5%]  oracle -12.3% [-16.4%, -8.3%]
+DONE

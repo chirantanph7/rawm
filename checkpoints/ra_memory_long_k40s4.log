@@ -1,0 +1,33 @@
+memory: 84651 indexed windows, stage-1 cache built in 2s
+ep  0 loss=0.05769 | 38s
+ep  1 loss=0.05656 | 70s
+ep  2 loss=0.06221 | 104s
+ep  3 loss=0.06640 | 154s
+ep  4 loss=0.05988 | 191s
+ep  5 loss=0.05775 | 227s
+ep  6 loss=0.06020 | 266s
+ep  7 loss=0.05838 | 304s
+ep  8 loss=0.05659 | 340s
+ep  9 loss=0.05431 | 376s
+ep 10 loss=0.05530 | 414s
+ep 11 loss=0.05396 | 450s
+ep 12 loss=0.05333 | 489s
+ep 13 loss=0.05239 | 526s
+ep 14 loss=0.05286 | 564s
+ep 15 loss=0.05069 | 600s
+ep 16 loss=0.05026 | 637s
+ep 17 loss=0.04891 | 673s
+ep 18 loss=0.04935 | 712s
+ep 19 loss=0.04718 | 754s
+ep 20 loss=0.04653 | 790s
+ep 21 loss=0.04686 | 826s
+ep 22 loss=0.04678 | 863s
+ep 23 loss=0.04608 | 901s
+ep 24 loss=0.04495 | 941s
+ep 25 loss=0.04492 | 980s
+ep 26 loss=0.04453 | 1022s
+ep 27 loss=0.04486 | 1066s
+ep 28 loss=0.04474 | 1108s
+ep 29 loss=0.04484 | 1149s
+saved checkpoints/ra_memory_long_k40s4.pt
+DONE

@@ -1,0 +1,12 @@
+10000 episodes, informative windows 0.80
+ep  0 infonce=5.521 in-batch top1=0.005 | 17s
+ep  5 infonce=4.928 in-batch top1=0.022 | 98s
+ep 10 infonce=4.288 in-batch top1=0.065 | 183s
+ep 15 infonce=3.599 in-batch top1=0.149 | 268s
+ep 20 infonce=3.130 in-batch top1=0.226 | 364s
+ep 25 infonce=2.804 in-batch top1=0.294 | 461s
+ep 30 infonce=2.622 in-batch top1=0.334 | 559s
+ep 35 infonce=2.516 in-batch top1=0.363 | 651s
+ep 39 infonce=2.493 in-batch top1=0.365 | 725s
+saved checkpoints/setkey_s2.pt
+DONE

@@ -1,0 +1,20 @@
+10000 episodes, informative windows 0.80
+ep  0 infonce=5.550 in-batch top1=0.004 | 17s
+ep  5 infonce=5.073 in-batch top1=0.016 | 98s
+ep 10 infonce=4.464 in-batch top1=0.051 | 184s
+ep 15 infonce=3.736 in-batch top1=0.129 | 269s
+ep 20 infonce=3.275 in-batch top1=0.201 | 366s
+ep 25 infonce=2.976 in-batch top1=0.259 | 464s
+ep 30 infonce=2.697 in-batch top1=0.316 | 562s
+ep 35 infonce=2.507 in-batch top1=0.363 | 655s
+ep 40 infonce=2.349 in-batch top1=0.400 | 1682s
+ep 45 infonce=2.188 in-batch top1=0.442 | 4872s
+ep 50 infonce=2.080 in-batch top1=0.468 | 5798s
+ep 55 infonce=1.983 in-batch top1=0.496 | 5849s
+ep 60 infonce=1.910 in-batch top1=0.515 | 5935s
+ep 65 infonce=1.854 in-batch top1=0.534 | 5987s
+ep 70 infonce=1.834 in-batch top1=0.544 | 6036s
+ep 75 infonce=1.797 in-batch top1=0.549 | 6085s
+ep 79 infonce=1.800 in-batch top1=0.550 | 6125s
+saved checkpoints/setkey_e80.pt
+DONE

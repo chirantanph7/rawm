@@ -1,0 +1,18 @@
+memory: 84651 indexed windows, stage-1 cache built in 2s
+ep  0 loss=0.05009 | 22s
+ep  1 loss=0.05107 | 41s
+ep  2 loss=0.05527 | 58s
+ep  3 loss=0.05411 | 76s
+ep  4 loss=0.05043 | 93s
+ep  5 loss=0.04823 | 111s
+ep  6 loss=0.04929 | 128s
+ep  7 loss=0.04680 | 147s
+ep  8 loss=0.04659 | 164s
+ep  9 loss=0.04363 | 182s
+ep 10 loss=0.04453 | 200s
+ep 11 loss=0.04396 | 218s
+ep 12 loss=0.04411 | 237s
+ep 13 loss=0.04294 | 255s
+ep 14 loss=0.04224 | 275s
+saved checkpoints/ra_memory_e80.pt
+DONE

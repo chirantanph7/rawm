@@ -1,0 +1,5 @@
+memory   500 episodes: learned -11.6% [-14.1, -8.4, -12.3]  random +0.7% [0.4, 3.7, -1.8]  oracle -18.9% [-19.7, -17.6, -19.3]
+memory  1000 episodes: learned -7.4% [-8.7, -4.8, -8.6]  random -3.4% [-2.8, -3.2, -4.1]  oracle -16.8% [-18.4, -17.0, -15.1]
+memory  2000 episodes: learned -10.4% [-14.5, -10.4, -6.3]  random -1.2% [-0.8, -1.4, -1.4]  oracle -19.5% [-20.5, -19.2, -18.9]
+memory  5000 episodes: learned -10.0% [-8.8, -8.2, -13.0]  random -1.6% [-1.8, -2.7, -0.4]  oracle -19.3% [-21.2, -18.5, -18.2]
+memory 10000 episodes: learned -6.6% [-8.6, -3.8, -7.5]  random +1.1% [2.0, 3.2, -2.0]  oracle -17.8% [-17.0, -17.6, -18.6]

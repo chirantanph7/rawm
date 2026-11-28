@@ -1,0 +1,18 @@
+memory: 84651 indexed windows, stage-1 cache built in 2s
+ep  0 loss=0.05012 | 30s
+ep  1 loss=0.05063 | 54s
+ep  2 loss=0.05423 | 77s
+ep  3 loss=0.05304 | 102s
+ep  4 loss=0.05022 | 125s
+ep  5 loss=0.04857 | 147s
+ep  6 loss=0.04948 | 163s
+ep  7 loss=0.04731 | 180s
+ep  8 loss=0.04658 | 196s
+ep  9 loss=0.04388 | 212s
+ep 10 loss=0.04481 | 227s
+ep 11 loss=0.04417 | 243s
+ep 12 loss=0.04435 | 258s
+ep 13 loss=0.04301 | 274s
+ep 14 loss=0.04239 | 290s
+saved checkpoints/ra_memory_k40s1.pt
+DONE

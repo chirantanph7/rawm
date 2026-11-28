@@ -1,0 +1,5 @@
+memory: 425827 indexed windows, stage-1 cache built in 65s
+ep  0 loss=0.05345 | 713s
+ep  1 loss=0.04955 | 43682s
+ep  2 loss=0.04719 | 44381s
+saved checkpoints/ra_mem_A10k_key2.pt

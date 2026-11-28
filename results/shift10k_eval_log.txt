@@ -1,0 +1,7 @@
+head 10k, key s0         +  0  picks-from-new 0%  learned h10 +2.5% h20 -0.9% [-3.3%, +1.5%]  random h10 +1.6% h20 -1.9% [-3.6%, -0.2%]  oracle h10 -10.8% h20 -17.3% [-19.0%, -15.5%]
+head 10k, key s0         +300  picks-from-new 61%  learned h10 +0.2% h20 -4.1% [-6.4%, -1.9%]  random h10 +0.4% h20 -3.1% [-5.0%, -1.1%]  oracle h10 -11.9% h20 -18.1% [-20.0%, -16.5%]
+head 10k, key s1         +  0  picks-from-new 0%  learned h10 +1.1% h20 -2.6% [-5.0%, -0.2%]  random h10 +0.7% h20 -3.1% [-4.7%, -1.4%]  oracle h10 -11.4% h20 -17.7% [-19.4%, -15.9%]
+head 10k, key s1         +300  picks-from-new 62%  learned h10 +0.0% h20 -3.8% [-6.0%, -1.6%]  random h10 +0.5% h20 -3.3% [-5.1%, -1.3%]  oracle h10 -11.4% h20 -18.0% [-19.9%, -16.3%]
+head 2k (final), key s0  +  0  picks-from-new 0%  learned h10 +4.6% h20 +3.8% [+1.5%, +6.0%]  random h10 +3.1% h20 +1.2% [-0.6%, +3.1%]  oracle h10 -0.9% h20 -3.5% [-5.0%, -1.9%]
+head 2k (final), key s0  +300  picks-from-new 61%  learned h10 +4.7% h20 +4.0% [+1.8%, +6.0%]  random h10 +2.0% h20 +0.9% [-0.8%, +2.8%]  oracle h10 -1.9% h20 -3.0% [-4.8%, -1.3%]
+DONE

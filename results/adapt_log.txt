@@ -1,0 +1,38 @@
+
+== 10 new shifted episodes (244s) ==
+method                    state h10  state h20          Δh20 vs base [95% CI]
+base                          3.963      8.768
+base-FT                       3.278      8.245     -6.0% [-15.3%, +3.8%]
+RA[memory] zero-shot          3.748      9.151     +4.4% [-1.0%, +10.0%]
+RA[self]-FT                   4.036      9.397     +7.2% [-2.5%, +18.3%]
+RA[memory]-FT                 4.586     10.373    +18.3% [+7.5%, +30.2%]
+RA[memory]-FT/random          4.502     10.506    +19.8% [+8.9%, +30.9%]
+base-FT + RA[memory]          3.375      8.618     -1.7% [-10.6%, +8.2%]
+base-FT + RA[memory]-FT       3.366      8.300     -5.3% [-13.4%, +4.2%]
+base-FT + RA[memory]-FT/random      3.362      8.192     -6.6% [-15.3%, +2.8%]
+
+== 50 new shifted episodes (608s) ==
+method                    state h10  state h20          Δh20 vs base [95% CI]
+base                          3.963      8.768
+base-FT                       2.464      5.855    -33.2% [-41.1%, -23.8%]
+RA[memory] zero-shot          3.889      9.160     +4.5% [-0.6%, +9.8%]
+RA[self]-FT                   3.531      7.483    -14.7% [-22.9%, -6.0%]
+RA[memory]-FT                 3.887      7.719    -12.0% [-19.7%, -3.0%]
+RA[memory]-FT/random          3.953      8.067     -8.0% [-17.5%, +2.2%]
+base-FT + RA[memory]          2.423      5.938    -32.3% [-40.5%, -22.4%]
+base-FT + RA[memory]-FT       2.478      5.842    -33.4% [-41.6%, -24.6%]
+base-FT + RA[memory]-FT/random      2.499      5.908    -32.6% [-40.9%, -23.7%]
+
+== 300 new shifted episodes (115s) ==
+method                    state h10  state h20          Δh20 vs base [95% CI]
+base                          3.963      8.768
+base-FT                       2.004      4.348    -50.4% [-56.8%, -43.4%]
+RA[memory] zero-shot          3.829      9.244     +5.4% [+0.4%, +11.3%]
+RA[self]-FT                   2.988      6.075    -30.7% [-38.8%, -21.8%]
+RA[memory]-FT                 3.431      6.544    -25.4% [-33.1%, -16.8%]
+RA[memory]-FT/random          3.341      6.609    -24.6% [-32.3%, -16.2%]
+base-FT + RA[memory]          2.182      4.695    -46.5% [-53.3%, -39.0%]
+base-FT + RA[memory]-FT       2.039      4.337    -50.5% [-57.2%, -43.3%]
+base-FT + RA[memory]-FT/random      2.022      4.355    -50.3% [-56.7%, -43.0%]
+
+saved results/adapt.json

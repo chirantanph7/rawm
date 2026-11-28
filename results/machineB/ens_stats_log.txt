@@ -1,0 +1,13 @@
+single mean head vs base                                 -13.0% [-21.1%, -3.9%]  P(no gain)=0.002
+single mean head, fused retrieval vs base                -11.5% [-19.9%, -2.2%]  P(no gain)=0.009
+5-head ensemble vs base                                  -15.7% [-23.6%, -6.8%]  P(no gain)=0.000
+5-head ensemble, fused retrieval vs base                 -13.3% [-21.6%, -4.1%]  P(no gain)=0.001
+5 mean + 3 self ensemble vs base                         -18.0% [-25.5%, -9.7%]  P(no gain)=0.000
+--- gains
+fused retrieval vs own-key retrieval (single heads)       +1.7% [-0.8%, +4.1%]  P(no gain)=0.901
+5-head ensemble vs single head                            -3.1% [-4.1%, -2.3%]  P(no gain)=0.000
+5-head ensemble vs single head [random retrieval]         -1.7% [-2.1%, -1.3%]  P(no gain)=0.000
++3 self heads vs 5-head ensemble                          -2.7% [-5.1%, -0.1%]  P(no gain)=0.020
+5 mean + 3 self vs 3 self ensemble                        -5.1% [-10.8%, +0.1%]  P(no gain)=0.029
+learned vs random retrieval, both 5-head ensembles        -9.5% [-16.4%, -3.1%]  P(no gain)=0.002
+learned vs random retrieval, single heads                 -8.1% [-15.0%, -1.8%]  P(no gain)=0.006

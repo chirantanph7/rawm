@@ -1,0 +1,292 @@
+% Compiles two ways:
+%  * Overleaf / ACL template: put acl.sty + acl_natbib.bst next to this file -> official ACL layout.
+%  * Locally without them (e.g. `tectonic main.tex`): falls back to a close two-column approximation.
+\documentclass[11pt,twocolumn]{article}
+\makeatletter
+\IfFileExists{acl.sty}{%
+  \usepackage[final]{acl}\def\refstyle{acl_natbib}%
+}{%
+  \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,columnsep=0.6cm]{geometry}%
+  \usepackage{natbib}\def\refstyle{plainnat}%
+}
+\makeatother
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\sloppy
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\newcommand{\ours}{\textsc{Rawm}}
+\newcommand{\pts}{\,pts}
+
+\title{Does Retrieval Help Latent World Models?\\Evidence from Seen and Unseen Physics}
+\author{Author One \and Author Two \and Author Three \and Author Four\\
+  BITS Pilani, K.\,K.\ Birla Goa Campus\\
+  CS F469 Information Retrieval (Course Project)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Retrieval-augmented generation lets language models use knowledge they were never trained on by looking it up.
+We ask whether the same holds for \emph{world models}, which predict how a physical scene evolves.
+\ours{} retrieves past episodes whose dynamics resemble the current one from an episodic memory and uses the
+base model's errors on those episodes to correct its latent predictions.
+In a 2-D pushing simulator with hidden mass, friction and elasticity, we find:
+(1) a learned set-level retrieval key doubles nDCG@10 over a window-level ColBERT-style key, yet nDCG does not predict
+downstream usefulness;
+(2) in distribution, a retrieval head alone only ties a head that sees the episode's own history, but the two are
+complementary: averaging them reduces 20-step error by 34.1\% vs.\ 27.3\% for own history alone, and the gain vanishes
+with random retrieval;
+(3) on unseen physics, inserting 300 new episodes into memory and adapting only the key, with the world model frozen,
+cuts error by 14\% where own history gives 3\%;
+(4) fine-tuning only the retrieval head with replay adapts to new physics without forgetting, whereas fine-tuning the
+world model doubles its error on normal physics.
+On real video (Physion with frozen V-JEPA~2 features), inserting an unseen scenario's clips into memory recovers most
+of the gap to a retrained probe (0.72 vs.\ 0.75), but retrieval does not beat a tuned linear probe.
+\end{abstract}
+
+\section{Introduction}
+World models \citep{ha2018worldmodels} learn to predict the future of an environment. Latent, JEPA-style models
+\citep{assran2023ijepa,assran2025vjepa2} predict in a learned representation space and scale well, but, like any
+parametric model, they are limited to the physics seen in training: a model trained on light objects will mispredict a
+heavy one, and fine-tuning it on new data risks catastrophic forgetting \citep{kirkpatrick2017ewc}.
+
+In language modelling, retrieval offers a non-parametric alternative: store experience in an index and look it up at
+test time \citep{lewis2020rag,khandelwal2020knnlm}. We study the analogous question for physical prediction:
+\emph{can a world model be improved, or adapted to new physics, by retrieving similar past experience instead of
+retraining?} This is an information-retrieval problem with an unusual twist: the ``documents'' are episodes, the
+``query'' is a short motion history, and relevance is defined by \emph{hidden} physical parameters that neither the
+query nor the documents state explicitly.
+
+\paragraph{Contributions.}
+(i)~A two-stage retrieval-augmented world model with a label-free, set-level dynamics key (\S\ref{sec:method}).
+(ii)~An IR evaluation showing that the learned key improves nDCG by $2.4\times$, but that nDCG and downstream
+utility diverge (\S\ref{sec:ir}).
+(iii)~Controlled experiments, with random-retrieval and own-history controls and paired bootstrap tests on
+2{,}000-episode test sets, that separate what retrieval adds from what extra context and extra parameters add
+(\S\ref{sec:normal}--\ref{sec:forget}).
+(iv)~A real-video check on Physion \citep{bear2021physion} with frozen V-JEPA~2 features (\S\ref{sec:physion}).
+We report negative results alongside positive ones.
+
+\section{Related Work}
+\textbf{Retrieval augmentation.} RAG \citep{lewis2020rag} and $k$NN-LM \citep{khandelwal2020knnlm} condition
+language models on retrieved text; REPLUG \citep{shi2023replug} trains the retriever from the language model's
+feedback, which we test as a utility-supervised key. ColBERT \citep{khattab2020colbert} scores documents by late
+interaction (MaxSim), our window-key baseline. Retrieval-augmented RL \citep{goyal2022rarl} retrieves past
+trajectories for an agent's policy; we instead retrieve for \emph{dynamics prediction} and evaluate the retriever
+as an IR system. \textbf{World models.} We use a JEPA-style latent predictor \citep{assran2023ijepa} with VICReg
+regularisation \citep{bardes2022vicreg}; for real video we use frozen V-JEPA~2 \citep{assran2025vjepa2}.
+Our evidence encoder follows neural processes \citep{garnelo2018np} and Deep Sets \citep{zaheer2017deepsets}.
+\textbf{Continual learning.} Experience replay \citep{rolnick2019replay} is our main forgetting baseline.
+
+\section{Method}\label{sec:method}
+\paragraph{Environment.} An agent disc pushes an object disc in a walled 2-D arena (pymunk, 30\,Hz, 60-step episodes;
+8-d state, 2-d action). Each episode samples hidden object mass, friction and elasticity. The base model is trained on
+a narrow \emph{core} range, retrieval heads on the wider \emph{normal} range, and a \emph{shifted} range (heavier,
+low-friction objects) is never used for training.
+
+\paragraph{Base world model.} An encoder maps states to a 32-d latent; a predictor rolls it forward given actions and
+is trained to match an EMA target encoder, with VICReg against collapse. A detached decoder probe maps latents back to
+states so that errors are reported in state space. The base is frozen in all retrieval experiments.
+
+\paragraph{Stage 1: episode retrieval.} Every episode in memory is a document. A query is the current episode's
+history up to time $t_0$. Our \emph{set key} embeds each informative history window (object moving) with an MLP,
+mean-pools the windows (Deep Sets) and projects to one unit vector per query and per document. It is trained with
+InfoNCE \citep{oord2018cpc} on the actual retrieval task: view~A is up to 12 early windows of an episode, view~B the
+disjoint rest of the same episode, with rotation/reflection (D4) augmentation and 8{,}000 extra \emph{unlabelled}
+episodes. No physics labels are used. The top $m{=}16$ episodes are returned.
+\emph{Baseline:} a window-level contrastive key scored with ColBERT\-style MaxSim.
+
+\paragraph{Stage 2 and correction head.} Memory items are $[z, a, r]$, where $r$ is the base model's one-step error on
+a past transition. Within the retrieved episodes, the $k{=}16$ transitions nearest to the current $(z, a)$ are attended to,
+and an \emph{evidence code} is formed by averaging an MLP over many items from the retrieved episodes (a neural-process
+style summary of ``how this physics differs from the base''). A zero-initialised head adds a correction to every
+predictor step, so training starts exactly at the base model. Variants: RA[memory] (retrieved episodes),
+RA[self] (the episode's own history before $t_0$, no retrieval), and controls with \emph{random} or \emph{oracle}
+(nearest by true physics) stage-1 retrieval. Final heads are trained for 30 epochs on 20-step rollouts over 10k normal-range
+episodes (no physics labels used) with leave-one-out memory.
+
+\paragraph{Evaluation.} Rollouts start at $t_0\in\{12,24,36\}$ and run open loop for 20 steps; we report the relative
+change of full-state MSE at step 20 vs.\ the base model (negative is better), with paired-bootstrap 95\% CIs over
+6{,}000 rollouts from 2{,}000 fresh test episodes per setting.
+
+\section{Experiments}
+
+\subsection{Stage-1 retrieval as IR}\label{sec:ir}
+We grade relevance by normalised distance in the hidden physics parameters (relevant if $d<0.2$; gain $\max(0,1-d/0.5)$
+for nDCG \citep{jarvelin2002ndcg}). Table~\ref{tab:ir} shows that training the key on the set-vs-set task gives
+$2.4\times$ the nDCG of the window key with MaxSim, and that augmentation is essential: without it, the key reaches a
+\emph{higher} training accuracy but matches episodes by non-physical cues such as push direction.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lccc}
+\toprule
+retriever & nDCG@10 & P@10 & MRR \\
+\midrule
+\textbf{set key (ours)} & \textbf{0.505} & \textbf{0.359} & \textbf{0.601} \\
+\quad no D4 augmentation & 0.278 & 0.125 & 0.314 \\
+\quad no unlabelled data & 0.464 & 0.317 & 0.571 \\
+window key + MaxSim & 0.207 & 0.077 & 0.207 \\
+raw features + MaxSim & 0.129 & 0.041 & 0.114 \\
+random & 0.091 & 0.028 & 0.079 \\
+\bottomrule
+\end{tabular}}
+\caption{Stage-1 retrieval on normal physics (relevance = hidden physics). Over 3 key seeds the set key averages 0.484.
+On shifted physics it reaches 0.218 vs.\ 0.143 for the window key.}
+\label{tab:ir}
+\end{table}
+
+\paragraph{nDCG is not utility.} Keys with nDCG from 0.38 to 0.49 give downstream gains that do not follow nDCG
+(e.g.\ 0.452 $\rightarrow$ $-10.5\%$, 0.481 $\rightarrow$ $-10.1\%$, with earlier heads). Measured per-episode utility
+(the head's loss with that episode as the only memory) is reliable (test--retest Spearman 0.94), but a REPLUG-style key
+trained on it does not improve downstream error, and upweighting new-physics episodes during key adaptation raises
+nDCG while \emph{worsening} prediction. Physics similarity is a proxy for what the model needs, not the target.
+
+\subsection{Normal physics: what does retrieval add?}\label{sec:normal}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lc}
+\toprule
+method (heads trained on 10k episodes) & $\Delta$ err.\ @20 \\
+\midrule
+RA[memory], random retrieval & $-7.8\%$ \\
+RA[self], own history only & $-24.4\%$ \\
+\textbf{RA[memory], learned key} & $\mathbf{-26.9\%}$ \\
+RA[memory], oracle retrieval & $-29.1\%$ \\
+\midrule
+\emph{test-time ensembles (predictions averaged)} & \\
+2 RA[self] heads & $-27.3\%$ \\
+3 RA[memory] heads (key seeds) & $-31.5\%$ \\
+3 random-retrieval heads + 2 self heads & $-26.5\%$ \\
+\textbf{3 RA[memory] + 2 RA[self] heads} & $\mathbf{-34.1\%}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Normal physics (2{,}000 test episodes). Single-head rows are means over 2--3 seeds (std $\le$1.1);
+per-row CIs are about $\pm$4. Paired: adding the memory heads to the self heads $-9.4\%$ [$-11.6$, $-7.1$];
+adding the same heads with random retrieval $+1.1\%$ [$-1.9$, $+4.2$].}
+\label{tab:normal}
+\end{table}
+
+Table~\ref{tab:normal} separates three effects. \emph{Retrieval quality matters}: with the same head, learned
+retrieval reduces error by 26.9\% and random retrieval by 7.8\%, and the learned key is within about 2 points of
+oracle retrieval. \emph{A single retrieval head does not beat own history}: paired tests of RA[memory] vs.\ RA[self]
+give $-1.4\%$ to $-5.7\%$ over six head pairs, with five CIs including zero. \emph{But the two are complementary}:
+averaging the predictions of retrieval heads and own-history heads gives $-34.1\%$, better than either alone and
+better than single-head oracle retrieval. The control rules out ``more heads'': the same five heads with random
+retrieval add nothing over the self heads. Retrieved episodes thus carry information that the episode's own history
+does not, but one head fed with both sources does not exploit it as well as the ensemble does.
+
+\subsection{Unseen physics: adaptation by memory insertion}\label{sec:shift}
+We now evaluate on the shifted range and insert $n$ new shifted episodes into memory (Table~\ref{tab:shift}). With the
+original key, insertion barely helps ($-4.1\%$ at $n{=}300$) even though oracle retrieval from the same memory gives
+$-18\%$: \emph{retrieval is the bottleneck}. Re-training the key self-supervised on train plus the inserted episodes
+(15 epochs, no labels, world model and head frozen) gives $-14.1\%$, against $-3.9\%$ for the same procedure on
+train only and $-3.3\%$ for own history. Paired against own history, adapted-key retrieval changes error by $-11.1\%$
+[$-13.6$, $-8.5$]. Fine-tuning the world model adapts more when data is plentiful ($-50.6\%$ at $n{=}300$), but
+forgets, as we show next.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+memory = train + $n$ shifted & $n{=}0$ & 10 & 50 & 300 \\
+\midrule
+RA, oracle retrieval & $-17.3$ & $-19.7$ & $-16.7$ & $-18.1$ \\
+RA, original key & $-0.9$ & $-0.9$ & $-2.2$ & $-4.1$ \\
+\textbf{RA, adapted key} & -- & $\mathbf{-8.3}$ & $\mathbf{-13.2}$ & $\mathbf{-14.1}$ \\
+RA[self] (no retrieval) & $-3.3$ & $-3.3$ & $-3.3$ & $-3.3$ \\
+fine-tune world model & -- & $-7.5$ & $-32.6$ & $-50.6$ \\
+\bottomrule
+\end{tabular}}
+\caption{Unseen physics: $\Delta$ error @20 (\%) vs.\ base on 2{,}000 shifted test episodes. Only the
+fine-tuning row updates the world model.}
+\label{tab:shift}
+\end{table}
+
+\subsection{Adaptation vs.\ forgetting}\label{sec:forget}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_forget.pdf}
+\caption{Each method adapts on $n$ shifted episodes with the same budget (300 steps), then is scored on unseen
+\emph{and} normal physics (lower-left is better). Fine-tuning the world model (with or without replay) gives up
+normal-physics accuracy; fine-tuning only the retrieval head with replay does not.}
+\label{fig:forget}
+\end{figure}
+
+Figure~\ref{fig:forget} scores every adaptation method on both regimes. Fine-tuning the world model on the new
+episodes more than doubles its normal-physics error ($+105\%$ to $+114\%$); replay of old episodes halves the damage
+but still leaves it worse than before, and adapts less. A predictor that receives no information about which physics
+it is in has to compromise. Fine-tuning only the retrieval head (key adapted as above; 25\% new / 75\% replayed
+episodes) avoids this: with 10 new episodes it reaches $-17.7\%\pm2.5$ on unseen physics (3 runs with different
+episode subsets) while staying $19.6\%$ \emph{better} than the base on normal physics. \textbf{Controls:} the same
+fine-tuning with random retrieval reaches only $-8.9\%$ / $-2.6\%$ (unseen / normal), and with the own-history head
+$-7.8\%$ / $-18.7\%$; at $n{=}50$, $-11.9\%$ / $-5.4\%$ and $-14.0\%$ / $-16.3\%$ vs.\ $-26.8\%$ / $-22.0\%$ for
+retrieval. The ability to serve both regimes therefore comes from what is retrieved, not from fine-tuning a small
+head with replay.
+
+\subsection{Real video: Physion}\label{sec:physion}
+To test whether memory insertion transfers to real rendered physics, we use Physion v1.5 object-contact prediction
+\citep{bear2021physion}: 7 scenarios, 5{,}608 readout clips (memory / probe training) and 1{,}035 test clips. Each clip
+is embedded by frozen V-JEPA~2 (ViT-L) from the official observation window only (first 46 frames at 100\,fps; 16 for
+\emph{collide}), mean-pooled over tokens. Retrieval predicts by a similarity-weighted vote of the $k{=}10$ nearest
+readout clips; the probe is the standard logistic-regression readout. Hyper-parameters (probe weight decay, $k$) are
+tuned on a validation split of the readout clips.
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{\begin{tabular}{lcc}
+\toprule
+test accuracy & V-JEPA 2 & pixels \\
+\midrule
+majority class & 0.505 & 0.505 \\
+linear probe (tuned) & \textbf{0.747} & 0.647 \\
+$k$NN retrieval & 0.722 & 0.675 \\
+\midrule
+\multicolumn{3}{l}{\emph{held-out scenario $G$ (pooled over 7), V-JEPA 2}} \\
+probe / $k$NN trained without $G$ & \multicolumn{2}{l}{0.584 / 0.537} \\
+$k$NN, $G$'s clips inserted (no training) & \multicolumn{2}{l}{0.722} \\
+probe retrained with $G$ & \multicolumn{2}{l}{0.747} \\
+\bottomrule
+\end{tabular}}
+\caption{Physion object-contact prediction. Insertion vs.\ no-$G$ probe: $+13.8$\pts{} [$+10.0$, $+17.6$];
+insertion vs.\ retrained probe: $-2.5$\pts{} [$-5.5$, $+0.4$].}
+\label{tab:physion}
+\end{table}
+
+Retrieval is a strong readout: P@10 for same-outcome neighbours is 0.65 (random 0.49), and 97\% of retrieved clips
+come from the query's scenario. On a scenario never seen before, inserting its clips into memory raises accuracy from
+0.54 to 0.72 without any training, within 2.5 points of retraining the probe (Table~\ref{tab:physion}). However, a tuned
+linear probe beats retrieval ($-2.5$\pts{} [$-5.4$, $+0.2$]); with an untuned probe the comparison had appeared reversed,
+which is why we tune both readouts on validation data. Restricting to the two scenarios in which no positive clip shows
+contact inside the observation window gives the same ordering.
+
+\section{Discussion and Conclusion}
+Retrieval helps latent world models, but not uniformly. \emph{In distribution}, a retrieval head is about as good as
+reading the episode's own history; the value of retrieval only becomes visible when the two are combined.
+\emph{Out of distribution}, retrieval is the most useful lever we found that leaves the world model untouched: once new
+experience is in memory and the key is adapted without labels, a frozen model improves by 14\%, and fine-tuning only
+the retrieval head adapts without forgetting. From an IR perspective, the main lesson is that relevance defined by
+ground-truth similarity (here, physics parameters) is an imperfect proxy for usefulness to the downstream model.
+Learning relevance from utility, which REPLUG-style training did not achieve here, is the obvious next step.
+
+\section*{Limitations}
+The main experiments use a simple 2-D simulator with three hidden parameters; the real-video experiment uses a frozen
+encoder and a binary readout rather than a full world model. The ensemble gains come at several times the inference
+cost. Retrieval-head fine-tuning controls are single runs. Some Physion positives already show contact inside the
+official observation window; we report a subset without this effect. All models are small and trained on CPU.
+
+\bibliography{refs}
+\bibliographystyle{\refstyle}
+
+\end{document}

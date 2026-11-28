@@ -1,0 +1,6 @@
+2010 episodes, informative windows 0.80
+ep  0 infonce=2.701 in-batch top1=0.313 | 20s
+ep  5 infonce=2.446 in-batch top1=0.374 | 3376s
+ep 10 infonce=2.280 in-batch top1=0.416 | 3497s
+ep 14 infonce=2.239 in-batch top1=0.427 | 3682s
+saved checkpoints/setkey_adapt10_o200.pt

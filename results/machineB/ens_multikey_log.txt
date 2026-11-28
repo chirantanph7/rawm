@@ -1,0 +1,14 @@
+done checkpoints\ra_memory_multikey_s0.pt
+done checkpoints\ra_memory_multikey_s1.pt
+multikey head, one key (avg over heads, keys) vs base       -13.3% [-21.2%, -5.0%]  P(no gain)=0.001
+multikey head, avg over 5 keys (avg over heads) vs base     -14.6% [-22.6%, -6.4%]  P(no gain)=0.000
+multikey head, random retrieval vs base                      -2.6% [-9.0%, +4.0%]  P(no gain)=0.223
+multikey head, oracle retrieval vs base                     -19.2% [-27.6%, -9.7%]  P(no gain)=0.000
+2 multikey heads x 5 keys vs base                           -16.0% [-23.9%, -7.7%]  P(no gain)=0.000
+2 multikey heads x 5 keys + 3 self vs base                  -17.8% [-25.2%, -10.0%]  P(no gain)=0.000
+--- comparisons
+multikey + self vs 5 mean + 3 self ensemble                  +0.2% [-2.3%, +2.7%]  P(no gain)=0.571
+multikey head, one key vs matched single-key head            -0.3% [-4.4%, +3.6%]  P(no gain)=0.437
+multikey head avg over 5 keys vs matched single-key head     -1.9% [-6.0%, +2.1%]  P(no gain)=0.180
+multikey head avg over 5 keys vs 5-head ensemble             +1.3% [-2.6%, +5.1%]  P(no gain)=0.733
+2 multikey heads x 5 keys vs 5-head ensemble                 -0.3% [-4.2%, +3.5%]  P(no gain)=0.442

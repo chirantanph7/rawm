@@ -1,0 +1,18 @@
+memory: 84651 indexed windows, stage-1 cache built in 2s
+ep  0 loss=0.05228 | 22s
+ep  1 loss=0.05280 | 38s
+ep  2 loss=0.05476 | 54s
+ep  3 loss=0.05093 | 70s
+ep  4 loss=0.05014 | 88s
+ep  5 loss=0.04779 | 105s
+ep  6 loss=0.04640 | 123s
+ep  7 loss=0.04773 | 140s
+ep  8 loss=0.04677 | 165s
+ep  9 loss=0.04576 | 1202s
+ep 10 loss=0.04428 | 1220s
+ep 11 loss=0.04420 | 1235s
+ep 12 loss=0.04322 | 1486s
+ep 13 loss=0.04353 | 1500s
+ep 14 loss=0.04185 | 1517s
+saved checkpoints/ra_memory_mixtrain.pt
+DONE

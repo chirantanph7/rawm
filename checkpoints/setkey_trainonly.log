@@ -1,0 +1,12 @@
+2000 episodes, informative windows 0.80
+ep  0 infonce=5.551 in-batch top1=0.005 | 18s
+ep  5 infonce=5.095 in-batch top1=0.016 | 167s
+ep 10 infonce=4.373 in-batch top1=0.058 | 317s
+ep 15 infonce=3.562 in-batch top1=0.153 | 476s
+ep 20 infonce=3.051 in-batch top1=0.236 | 599s
+ep 25 infonce=2.691 in-batch top1=0.310 | 2811s
+ep 30 infonce=2.485 in-batch top1=0.365 | 3029s
+ep 35 infonce=2.361 in-batch top1=0.394 | 3098s
+ep 39 infonce=2.351 in-batch top1=0.400 | 3138s
+saved checkpoints/setkey_trainonly.pt
+DONE

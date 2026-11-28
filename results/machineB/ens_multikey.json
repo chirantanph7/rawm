@@ -1,0 +1,90 @@
+{
+  "multikey head, one key (avg over heads, keys) vs base": {
+    "rel": -0.13278430700302124,
+    "ci95": [
+      -0.2122686356306076,
+      -0.049752309918403625
+    ],
+    "p_not_better": 0.0005000000237487257
+  },
+  "multikey head, avg over 5 keys (avg over heads) vs base": {
+    "rel": -0.14641839265823364,
+    "ci95": [
+      -0.22556819021701813,
+      -0.06444833427667618
+    ],
+    "p_not_better": 0.0002500000118743628
+  },
+  "multikey head, random retrieval vs base": {
+    "rel": -0.025604426860809326,
+    "ci95": [
+      -0.08961988985538483,
+      0.04009474813938141
+    ],
+    "p_not_better": 0.2227499932050705
+  },
+  "multikey head, oracle retrieval vs base": {
+    "rel": -0.19180411100387573,
+    "ci95": [
+      -0.27624133229255676,
+      -0.09729620814323425
+    ],
+    "p_not_better": 0.0
+  },
+  "2 multikey heads x 5 keys vs base": {
+    "rel": -0.15957903861999512,
+    "ci95": [
+      -0.23892328143119812,
+      -0.07746952027082443
+    ],
+    "p_not_better": 0.0002500000118743628
+  },
+  "2 multikey heads x 5 keys + 3 self vs base": {
+    "rel": -0.17820167541503906,
+    "ci95": [
+      -0.2522045373916626,
+      -0.09969494491815567
+    ],
+    "p_not_better": 0.0
+  },
+  "multikey + self vs 5 mean + 3 self ensemble": {
+    "rel": 0.002241373062133789,
+    "ci95": [
+      -0.02314404770731926,
+      0.02705388516187668
+    ],
+    "p_not_better": 0.5707499980926514
+  },
+  "multikey head, one key vs matched single-key head": {
+    "rel": -0.003471553325653076,
+    "ci95": [
+      -0.04423486068844795,
+      0.03573988005518913
+    ],
+    "p_not_better": 0.43700000643730164
+  },
+  "multikey head avg over 5 keys vs matched single-key head": {
+    "rel": -0.019138634204864502,
+    "ci95": [
+      -0.06042156368494034,
+      0.02130737528204918
+    ],
+    "p_not_better": 0.18000000715255737
+  },
+  "multikey head avg over 5 keys vs 5-head ensemble": {
+    "rel": 0.01264941692352295,
+    "ci95": [
+      -0.0259734857827425,
+      0.050965581089258194
+    ],
+    "p_not_better": 0.7332500219345093
+  },
+  "2 multikey heads x 5 keys vs 5-head ensemble": {
+    "rel": -0.0029636621475219727,
+    "ci95": [
+      -0.042078908532857895,
+      0.035346079617738724
+    ],
+    "p_not_better": 0.4415000081062317
+  }
+}

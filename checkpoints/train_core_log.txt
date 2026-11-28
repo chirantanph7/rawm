@@ -1,0 +1,32 @@
+train windows: 106000
+ep  0 pred=0.2159 var=0.7183 cov=0.2376 probe=0.1331 | val state-mse@H=0.03578 | 17s
+ep  1 pred=0.0820 var=0.2468 cov=3.7147 probe=0.0369 | val state-mse@H=0.01587 | 36s
+ep  2 pred=0.1196 var=0.0409 cov=3.5514 probe=0.0170 | val state-mse@H=0.00885 | 56s
+ep  3 pred=0.1460 var=0.0114 cov=2.3790 probe=0.0096 | val state-mse@H=0.00681 | 76s
+ep  4 pred=0.1412 var=0.0071 cov=1.6287 probe=0.0073 | val state-mse@H=0.00527 | 96s
+ep  5 pred=0.1125 var=0.0048 cov=1.2022 probe=0.0056 | val state-mse@H=0.00423 | 116s
+ep  6 pred=0.0941 var=0.0035 cov=0.9734 probe=0.0047 | val state-mse@H=0.00356 | 134s
+ep  7 pred=0.0816 var=0.0028 cov=0.8265 probe=0.0039 | val state-mse@H=0.00332 | 152s
+ep  8 pred=0.0723 var=0.0021 cov=0.6985 probe=0.0034 | val state-mse@H=0.00326 | 173s
+ep  9 pred=0.0645 var=0.0018 cov=0.6076 probe=0.0029 | val state-mse@H=0.00283 | 194s
+ep 10 pred=0.0580 var=0.0016 cov=0.5305 probe=0.0026 | val state-mse@H=0.00287 | 212s
+ep 11 pred=0.0543 var=0.0014 cov=0.4654 probe=0.0024 | val state-mse@H=0.00196 | 233s
+ep 12 pred=0.0498 var=0.0011 cov=0.4091 probe=0.0022 | val state-mse@H=0.00185 | 253s
+ep 13 pred=0.0482 var=0.0009 cov=0.3571 probe=0.0020 | val state-mse@H=0.00169 | 271s
+ep 14 pred=0.0445 var=0.0007 cov=0.3053 probe=0.0018 | val state-mse@H=0.00171 | 291s
+ep 15 pred=0.0421 var=0.0007 cov=0.2730 probe=0.0017 | val state-mse@H=0.00177 | 311s
+ep 16 pred=0.0398 var=0.0006 cov=0.2462 probe=0.0016 | val state-mse@H=0.00152 | 331s
+ep 17 pred=0.0374 var=0.0005 cov=0.2245 probe=0.0015 | val state-mse@H=0.00159 | 350s
+ep 18 pred=0.0349 var=0.0005 cov=0.2102 probe=0.0014 | val state-mse@H=0.00148 | 370s
+ep 19 pred=0.0334 var=0.0005 cov=0.1948 probe=0.0013 | val state-mse@H=0.00132 | 392s
+ep 20 pred=0.0319 var=0.0004 cov=0.1831 probe=0.0012 | val state-mse@H=0.00127 | 418s
+ep 21 pred=0.0291 var=0.0004 cov=0.1741 probe=0.0011 | val state-mse@H=0.00126 | 438s
+ep 22 pred=0.0278 var=0.0004 cov=0.1690 probe=0.0010 | val state-mse@H=0.00123 | 457s
+ep 23 pred=0.0263 var=0.0004 cov=0.1646 probe=0.0010 | val state-mse@H=0.00119 | 477s
+ep 24 pred=0.0253 var=0.0004 cov=0.1626 probe=0.0009 | val state-mse@H=0.00116 | 498s
+ep 25 pred=0.0244 var=0.0003 cov=0.1607 probe=0.0009 | val state-mse@H=0.00111 | 528s
+ep 26 pred=0.0236 var=0.0003 cov=0.1593 probe=0.0008 | val state-mse@H=0.00111 | 575s
+ep 27 pred=0.0231 var=0.0003 cov=0.1573 probe=0.0008 | val state-mse@H=0.00109 | 603s
+ep 28 pred=0.0227 var=0.0003 cov=0.1561 probe=0.0008 | val state-mse@H=0.00109 | 625s
+ep 29 pred=0.0225 var=0.0004 cov=0.1569 probe=0.0008 | val state-mse@H=0.00109 | 647s
+saved checkpoints/wm_core.pt

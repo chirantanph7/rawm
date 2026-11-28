@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# duplicates / third-party raw material (regenerate with physion/extract.py, see physion/BRIEF.md)
+incoming_machineB/
+physion/incoming/
+physion/physion_feats.npz
+physion/extract_log.txt
+physion_job.zip
+# LaTeX / preview scratch
+paper/*.aux
+paper/*.log

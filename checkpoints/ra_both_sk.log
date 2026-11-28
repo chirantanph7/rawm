@@ -1,0 +1,18 @@
+memory: 84651 indexed windows, stage-1 cache built in 4s
+ep  0 loss=0.05276 | 51s
+ep  1 loss=0.05371 | 84s
+ep  2 loss=0.05538 | 118s
+ep  3 loss=0.05142 | 153s
+ep  4 loss=0.05011 | 189s
+ep  5 loss=0.04962 | 225s
+ep  6 loss=0.04650 | 260s
+ep  7 loss=0.04509 | 297s
+ep  8 loss=0.04590 | 335s
+ep  9 loss=0.04413 | 373s
+ep 10 loss=0.04383 | 414s
+ep 11 loss=0.04368 | 453s
+ep 12 loss=0.04200 | 493s
+ep 13 loss=0.04201 | 523s
+ep 14 loss=0.04219 | 551s
+saved checkpoints/ra_both_sk.pt
+DONE

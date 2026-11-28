@@ -1,0 +1,17 @@
+5 keys, stage-1 caches built in 29s
+ep  0 loss=0.05052 | 99s
+ep  1 loss=0.05071 | 163s
+ep  2 loss=0.05281 | 228s
+ep  3 loss=0.05219 | 283s
+ep  4 loss=0.04989 | 324s
+ep  5 loss=0.05000 | 365s
+ep  6 loss=0.04710 | 405s
+ep  7 loss=0.04708 | 445s
+ep  8 loss=0.04761 | 485s
+ep  9 loss=0.04613 | 525s
+ep 10 loss=0.04578 | 564s
+ep 11 loss=0.04411 | 606s
+ep 12 loss=0.04339 | 647s
+ep 13 loss=0.04270 | 688s
+ep 14 loss=0.04291 | 730s
+saved checkpoints/ra_memory_multikey_s0.pt

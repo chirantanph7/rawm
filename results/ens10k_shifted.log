@@ -1,0 +1,14 @@
+done checkpoints/ra_memory_10k_s0.pt
+done checkpoints/ra_self_10k_s0.pt
+done checkpoints/ra_self_10k_s1.pt
+single memory head (first)                    vs base -15.1% [-16.8%, -13.2%]
+memory ensemble                               vs base -15.1% [-16.9%, -13.2%]
+self ensemble                                 vs base -4.9% [-7.1%, -2.5%]
+memory + self ensemble                        vs base -13.2% [-15.1%, -11.4%]
+CONTROL random-retrieval + self ensemble      vs base -8.8% [-10.5%, -6.9%]
+random-retrieval ensemble                     vs base -1.7% [-3.4%, +0.1%]
+memory ensemble vs single memory head (first)                                    +0.0% [+0.0%, +0.0%]
+memory + self ensemble vs self ensemble                                          -8.7% [-9.6%, -7.9%]
+memory + self ensemble vs memory ensemble                                        +2.2% [+0.5%, +4.1%]
+CONTROL random-retrieval + self ensemble vs self ensemble                        -4.1% [-4.9%, -3.3%]
+memory + self ensemble vs CONTROL random-retrieval + self ensemble               -4.8% [-5.6%, -4.1%]

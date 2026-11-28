@@ -1,0 +1,9 @@
+long head, key seed 0: learned -15.8% [-20.2%, -11.0%]  random -0.8% [-4.6%, +3.1%]  oracle -17.1% [-21.3%, -12.7%]
+long head, key seed 1: learned -13.5% [-18.0%, -8.9%]  random +0.4% [-3.4%, +4.2%]  oracle -17.1% [-22.0%, -12.4%]
+long head, key seed 2: learned -14.3% [-18.8%, -9.7%]  random +0.6% [-3.0%, +4.4%]  oracle -15.9% [-20.1%, -11.5%]
+long head, key seed 3: learned -15.4% [-19.5%, -11.0%]  random +1.1% [-2.6%, +4.9%]  oracle -17.0% [-21.5%, -12.7%]
+long head, key seed 4: learned -13.4% [-17.8%, -8.8%]  random +0.0% [-3.8%, +3.7%]  oracle -15.7% [-20.1%, -11.3%]
+45 ep / H=24 head, key seed 0: learned -14.8%  random -2.1%  oracle -16.3%
+long head, 5 seeds, learned: -14.5% ± 1.0%
+long head, 5 seeds, random: +0.3% ± 0.6%
+long head, 5 seeds, oracle: -16.6% ± 0.6%

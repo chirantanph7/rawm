@@ -1,0 +1,12 @@
+key seed 0: val -7.6%  test -14.5% (oracle -20.5%, random -0.8%)
+key seed 1: val -16.4%  test -10.4% (oracle -19.2%, random -1.4%)
+key seed 2: val -14.4%  test -6.3% (oracle -18.9%, random -1.4%)
+key seed 3: val -12.0%  test -9.5% (oracle -19.5%, random -2.8%)
+key seed 4: val -12.9%  test -10.8% (oracle -14.4%, random -1.0%)
+self head seed 0: val -11.7%  test -10.0%
+self head seed 1: val -14.2%  test -6.7%
+self head seed 2: val -6.3%  test -7.8%
+
+RA[memory] over 5 key seeds, test: learned -10.3% ± 2.6%, random -1.5% ± 0.7%, oracle -18.5% ± 2.1%
+RA[self] over 3 head seeds, test: -8.2% ± 1.4%
+val-selected key seed 1: test -10.4% [-20.0%, +0.5%]; val/test correlation across seeds -0.71

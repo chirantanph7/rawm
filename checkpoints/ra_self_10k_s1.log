@@ -1,0 +1,33 @@
+memory: 425827 indexed windows, stage-1 cache built in 19s
+ep  0 loss=0.06037 | 800s
+ep  1 loss=0.05973 | 838s
+ep  2 loss=0.05879 | 876s
+ep  3 loss=0.05749 | 926s
+ep  4 loss=0.05561 | 982s
+ep  5 loss=0.05562 | 1039s
+ep  6 loss=0.05438 | 1095s
+ep  7 loss=0.05446 | 1152s
+ep  8 loss=0.05334 | 1208s
+ep  9 loss=0.05211 | 1258s
+ep 10 loss=0.05179 | 1304s
+ep 11 loss=0.05131 | 1356s
+ep 12 loss=0.05181 | 1409s
+ep 13 loss=0.05002 | 1462s
+ep 14 loss=0.05027 | 1519s
+ep 15 loss=0.04999 | 1572s
+ep 16 loss=0.04819 | 1624s
+ep 17 loss=0.04776 | 1683s
+ep 18 loss=0.04745 | 1751s
+ep 19 loss=0.04630 | 1824s
+ep 20 loss=0.04624 | 1881s
+ep 21 loss=0.04544 | 1940s
+ep 22 loss=0.04537 | 1996s
+ep 23 loss=0.04456 | 2051s
+ep 24 loss=0.04421 | 2108s
+ep 25 loss=0.04390 | 2177s
+ep 26 loss=0.04379 | 2239s
+ep 27 loss=0.04390 | 2309s
+ep 28 loss=0.04360 | 2370s
+ep 29 loss=0.04320 | 2413s
+saved checkpoints/ra_self_10k_s1.pt
+DONE

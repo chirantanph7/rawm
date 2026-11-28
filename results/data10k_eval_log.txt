@@ -1,0 +1,8 @@
+setkey.pt      head 2k   memory 2k   learned -15.8% [-20.2%, -11.0%]  random -0.8% [-4.6%, +3.1%]  oracle -17.1% [-21.3%, -12.7%]
+setkey.pt      head 2k   memory 10k  learned -13.6% [-18.2%, -9.0%]  random -4.0% [-7.6%, -0.1%]  oracle -16.7% [-21.1%, -12.0%]
+setkey.pt      head 10k  memory 2k   learned -26.6% [-30.5%, -22.4%]  random -7.3% [-10.9%, -3.6%]  oracle -28.4% [-32.4%, -24.4%]
+setkey.pt      head 10k  memory 10k  learned -24.5% [-28.8%, -20.0%]  random -7.7% [-11.3%, -4.0%]  oracle -29.1% [-33.1%, -24.6%]
+setkey_s1.pt   head 2k   memory 2k   learned -13.5% [-18.0%, -8.9%]  random +0.4% [-3.4%, +4.2%]  oracle -17.1% [-22.0%, -12.4%]
+setkey_s1.pt   head 2k   memory 10k  learned -14.7% [-19.2%, -10.4%]  random -2.2% [-5.8%, +1.6%]  oracle -16.3% [-20.8%, -11.4%]
+setkey_s1.pt   head 10k  memory 2k   learned -26.5% [-30.4%, -22.1%]  random -7.7% [-11.5%, -4.0%]  oracle -29.0% [-33.0%, -24.9%]
+setkey_s1.pt   head 10k  memory 10k  learned -24.6% [-29.0%, -20.2%]  random -8.3% [-12.1%, -4.4%]  oracle -29.7% [-33.9%, -25.2%]

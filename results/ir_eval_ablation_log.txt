@@ -1,0 +1,64 @@
+
+== normal ==
+retriever       subset             nDCG@10    P@10     MRR    dist      n
+setkey:checkpoints/setkey.ptall                  0.398   0.270   0.471   0.404   1500
+setkey:checkpoints/setkey.pt0 informative        0.097   0.031   0.096   0.660    345
+setkey:checkpoints/setkey.pt1-4 informative      0.384   0.229   0.470   0.387    154
+setkey:checkpoints/setkey.pt5+ informative       0.505   0.359   0.601   0.318   1001
+setkey:checkpoints/setkey_noaug.ptall                  0.230   0.097   0.249   0.512   1500
+setkey:checkpoints/setkey_noaug.pt0 informative        0.089   0.022   0.077   0.666    345
+setkey:checkpoints/setkey_noaug.pt1-4 informative      0.238   0.081   0.218   0.484    154
+setkey:checkpoints/setkey_noaug.pt5+ informative       0.278   0.125   0.314   0.463   1001
+setkey:checkpoints/setkey_trainonly.ptall                  0.370   0.240   0.442   0.421   1500
+setkey:checkpoints/setkey_trainonly.pt0 informative        0.091   0.022   0.057   0.664    345
+setkey:checkpoints/setkey_trainonly.pt1-4 informative      0.378   0.229   0.470   0.393    154
+setkey:checkpoints/setkey_trainonly.pt5+ informative       0.464   0.317   0.571   0.341   1001
+dynkey (window) all                  0.179   0.063   0.173   0.559   1500
+dynkey (window) 0 informative        0.090   0.023   0.063   0.663    345
+dynkey (window) 1-4 informative      0.199   0.060   0.195   0.526    154
+dynkey (window) 5+ informative       0.207   0.077   0.207   0.528   1001
+raw             all                  0.121   0.038   0.106   0.622   1500
+raw             0 informative        0.090   0.024   0.068   0.665    345
+raw             1-4 informative      0.140   0.044   0.137   0.582    154
+raw             5+ informative       0.129   0.041   0.114   0.614   1001
+random          all                  0.091   0.026   0.073   0.664   1500
+random          0 informative        0.090   0.024   0.070   0.665    345
+random          1-4 informative      0.090   0.019   0.042   0.653    154
+random          5+ informative       0.091   0.028   0.079   0.666   1001
+oracle          all                  1.000   1.000   1.000   0.084   1500
+oracle          0 informative        1.000   1.000   1.000   0.084    345
+oracle          1-4 informative      1.000   1.000   1.000   0.083    154
+oracle          5+ informative       1.000   1.000   1.000   0.084   1001
+
+== shifted ==
+retriever       subset             nDCG@10    P@10     MRR    dist      n
+setkey:checkpoints/setkey.ptall                  0.165   0.068   0.183   0.965   1500
+setkey:checkpoints/setkey.pt0 informative        0.024   0.012   0.033   1.918    353
+setkey:checkpoints/setkey.pt1-4 informative      0.136   0.043   0.132   0.996    138
+setkey:checkpoints/setkey.pt5+ informative       0.218   0.090   0.242   0.628   1009
+setkey:checkpoints/setkey_noaug.ptall                  0.094   0.037   0.105   1.302   1500
+setkey:checkpoints/setkey_noaug.pt0 informative        0.020   0.007   0.016   1.916    353
+setkey:checkpoints/setkey_noaug.pt1-4 informative      0.053   0.020   0.064   1.562    138
+setkey:checkpoints/setkey_noaug.pt5+ informative       0.126   0.049   0.142   1.052   1009
+setkey:checkpoints/setkey_trainonly.ptall                  0.166   0.072   0.182   0.962   1500
+setkey:checkpoints/setkey_trainonly.pt0 informative        0.025   0.010   0.029   1.902    353
+setkey:checkpoints/setkey_trainonly.pt1-4 informative      0.145   0.050   0.157   0.985    138
+setkey:checkpoints/setkey_trainonly.pt5+ informative       0.218   0.097   0.239   0.630   1009
+dynkey (window) all                  0.118   0.048   0.128   1.090   1500
+dynkey (window) 0 informative        0.024   0.010   0.035   1.926    353
+dynkey (window) 1-4 informative      0.174   0.078   0.196   0.780    138
+dynkey (window) 5+ informative       0.143   0.058   0.151   0.840   1009
+raw             all                  0.055   0.022   0.065   1.625   1500
+raw             0 informative        0.024   0.013   0.034   1.907    353
+raw             1-4 informative      0.094   0.037   0.117   1.358    138
+raw             5+ informative       0.060   0.023   0.068   1.563   1009
+random          all                  0.021   0.009   0.022   1.921   1500
+random          0 informative        0.025   0.011   0.030   1.902    353
+random          1-4 informative      0.017   0.010   0.027   1.930    138
+random          5+ informative       0.020   0.008   0.019   1.927   1009
+oracle          all                  1.000   0.989   1.000   0.106   1500
+oracle          0 informative        1.000   0.993   1.000   0.105    353
+oracle          1-4 informative      1.000   0.988   1.000   0.107    138
+oracle          5+ informative       1.000   0.988   1.000   0.106   1009
+
+saved results/ir_eval.json

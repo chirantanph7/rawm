@@ -1,0 +1,18 @@
+t0=12: Spearman(utility loss, param distance) = +0.162, (loss, key rank) = -0.008
+t0=20: Spearman(utility loss, param distance) = +0.066, (loss, key rank) = +0.003
+t0=28: Spearman(utility loss, param distance) = +0.013, (loss, key rank) = +0.015
+t0=36: Spearman(utility loss, param distance) = +0.019, (loss, key rank) = +0.010
+t0=44: Spearman(utility loss, param distance) = +0.002, (loss, key rank) = +0.012
+labels done in 152s
+ep 0 kl=0.7097 nce=1.419 top1-agrees-with-best-utility=0.034 | 275s
+ep 1 kl=0.6893 nce=1.447 top1-agrees-with-best-utility=0.036 | 409s
+ep 2 kl=0.6813 nce=1.368 top1-agrees-with-best-utility=0.047 | 493s
+ep 3 kl=0.6672 nce=1.377 top1-agrees-with-best-utility=0.045 | 563s
+ep 4 kl=0.6642 nce=1.285 top1-agrees-with-best-utility=0.043 | 628s
+ep 5 kl=0.6534 nce=1.242 top1-agrees-with-best-utility=0.049 | 696s
+ep 6 kl=0.6556 nce=1.252 top1-agrees-with-best-utility=0.051 | 770s
+ep 7 kl=0.6515 nce=1.214 top1-agrees-with-best-utility=0.051 | 836s
+ep 8 kl=0.6488 nce=1.205 top1-agrees-with-best-utility=0.054 | 908s
+ep 9 kl=0.6518 nce=1.201 top1-agrees-with-best-utility=0.053 | 1003s
+saved checkpoints/utilkey.pt
+DONE

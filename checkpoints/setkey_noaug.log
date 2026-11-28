@@ -1,0 +1,12 @@
+10000 episodes, informative windows 0.80
+ep  0 infonce=4.539 in-batch top1=0.034 | 16s
+ep  5 infonce=2.971 in-batch top1=0.251 | 151s
+ep 10 infonce=2.377 in-batch top1=0.386 | 287s
+ep 15 infonce=2.056 in-batch top1=0.469 | 431s
+ep 20 infonce=1.820 in-batch top1=0.539 | 563s
+ep 25 infonce=1.624 in-batch top1=0.597 | 648s
+ep 30 infonce=1.520 in-batch top1=0.637 | 2989s
+ep 35 infonce=1.456 in-batch top1=0.655 | 3057s
+ep 39 infonce=1.433 in-batch top1=0.663 | 3108s
+saved checkpoints/setkey_noaug.pt
+DONE

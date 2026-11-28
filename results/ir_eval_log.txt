@@ -1,0 +1,48 @@
+
+== normal ==
+retriever       subset             nDCG@10    P@10     MRR    dist      n
+setkey (ours)   all                  0.397   0.269   0.466   0.406   1500
+setkey (ours)   0 informative        0.091   0.026   0.073   0.667    345
+setkey (ours)   1-4 informative      0.384   0.229   0.470   0.387    154
+setkey (ours)   5+ informative       0.505   0.359   0.601   0.318   1001
+dynkey (window) all                  0.180   0.064   0.175   0.558   1500
+dynkey (window) 0 informative        0.093   0.027   0.071   0.661    345
+dynkey (window) 1-4 informative      0.199   0.060   0.195   0.526    154
+dynkey (window) 5+ informative       0.207   0.077   0.207   0.528   1001
+raw             all                  0.122   0.038   0.103   0.622   1500
+raw             0 informative        0.093   0.026   0.055   0.665    345
+raw             1-4 informative      0.140   0.044   0.137   0.582    154
+raw             5+ informative       0.129   0.041   0.114   0.614   1001
+random          all                  0.092   0.026   0.070   0.663   1500
+random          0 informative        0.094   0.027   0.075   0.660    345
+random          1-4 informative      0.089   0.023   0.050   0.658    154
+random          5+ informative       0.092   0.025   0.071   0.665   1001
+oracle          all                  1.000   1.000   1.000   0.084   1500
+oracle          0 informative        1.000   1.000   1.000   0.084    345
+oracle          1-4 informative      1.000   1.000   1.000   0.083    154
+oracle          5+ informative       1.000   1.000   1.000   0.084   1001
+
+== shifted ==
+retriever       subset             nDCG@10    P@10     MRR    dist      n
+setkey (ours)   all                  0.164   0.067   0.181   0.965   1500
+setkey (ours)   0 informative        0.023   0.010   0.024   1.915    353
+setkey (ours)   1-4 informative      0.136   0.043   0.132   0.996    138
+setkey (ours)   5+ informative       0.218   0.090   0.242   0.628   1009
+dynkey (window) all                  0.117   0.048   0.125   1.091   1500
+dynkey (window) 0 informative        0.021   0.008   0.021   1.929    353
+dynkey (window) 1-4 informative      0.174   0.078   0.196   0.780    138
+dynkey (window) 5+ informative       0.143   0.058   0.151   0.840   1009
+raw             all                  0.054   0.020   0.062   1.629   1500
+raw             0 informative        0.022   0.007   0.024   1.923    353
+raw             1-4 informative      0.094   0.037   0.117   1.358    138
+raw             5+ informative       0.060   0.023   0.068   1.563   1009
+random          all                  0.024   0.010   0.030   1.922   1500
+random          0 informative        0.026   0.012   0.038   1.918    353
+random          1-4 informative      0.024   0.009   0.026   1.927    138
+random          5+ informative       0.024   0.010   0.028   1.922   1009
+oracle          all                  1.000   0.989   1.000   0.106   1500
+oracle          0 informative        1.000   0.993   1.000   0.105    353
+oracle          1-4 informative      1.000   0.988   1.000   0.107    138
+oracle          5+ informative       1.000   0.988   1.000   0.106   1009
+
+saved results/ir_eval.json

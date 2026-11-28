@@ -1,0 +1,38 @@
+done mean0
+done attn0
+done self0
+done self1
+done self2
+done mean1
+done attn1
+done mean2
+done attn2
+done mean3
+done attn3
+done mean4
+done attn4
+
+-- single heads (avg of per-head results) --
+single mean head, R=1: -13.4% ± 2.7%  ['-16.2%', '-16.1%', '-8.7%', '-12.8%', '-13.3%']
+single mean head, R=4: -13.0% ± 1.9%  ['-15.7%', '-14.2%', '-10.5%', '-11.4%', '-13.2%']
+single attn head, R=1: -13.1% ± 1.9%  ['-14.2%', '-14.1%', '-9.4%', '-14.5%', '-13.1%']
+single attn head, R=4: -12.6% ± 1.7%  ['-15.5%', '-12.3%', '-10.0%', '-12.8%', '-12.1%']
+single self head, R=1: -9.3% ± 0.8%  ['-9.9%', '-8.1%', '-9.8%']
+single self head, R=4: -10.1% ± 0.5%  ['-10.7%', '-9.6%', '-10.1%']
+
+-- ensembles (Δ state h20 vs base, 95% CI) --
+5 mean heads, R=1                                        -17.2% [-25.6%, -7.9%]
+5 mean heads, R=4                                        -15.7% [-23.9%, -6.8%]
+5 mean + 5 attn heads, R=4                               -16.5% [-24.7%, -8.1%]
+5 mean heads, R=1 [random retrieval]                      -6.5% [-13.3%, +1.3%]
+5 mean heads, R=4 [random retrieval]                      -6.9% [-13.3%, -0.8%]
+5 mean + 5 attn heads, R=4 [random retrieval]             -6.9% [-12.6%, -1.1%]
+5 mean heads, R=1 [oracle retrieval]                     -20.5% [-29.7%, -10.9%]
+5 mean heads, R=4 [oracle retrieval]                     -20.9% [-29.1%, -11.3%]
+5 mean + 5 attn heads, R=4 [oracle retrieval]            -22.0% [-30.3%, -12.5%]
+3 self heads, R=4                                        -13.6% [-22.0%, -4.1%]
+5 mean + 3 self heads, R=4                               -18.0% [-25.9%, -9.0%]
+5 mean + 5 attn + 3 self, R=4                            -18.1% [-25.7%, -9.6%]
+2 mean heads, R=4, all 10 subsets: -14.7% (range -12.9% to -16.3%)
+3 mean heads, R=4, all 10 subsets: -15.3% (range -14.2% to -16.5%)
+saved results_seeds/ens_eval.json

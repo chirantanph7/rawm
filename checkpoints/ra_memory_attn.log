@@ -1,0 +1,18 @@
+memory: 84651 indexed windows, stage-1 cache built in 1s
+ep  0 loss=0.05083 | 15s
+ep  1 loss=0.05285 | 26s
+ep  2 loss=0.05453 | 38s
+ep  3 loss=0.05202 | 49s
+ep  4 loss=0.05191 | 61s
+ep  5 loss=0.05313 | 73s
+ep  6 loss=0.04903 | 85s
+ep  7 loss=0.04902 | 96s
+ep  8 loss=0.04621 | 108s
+ep  9 loss=0.04419 | 120s
+ep 10 loss=0.04511 | 131s
+ep 11 loss=0.04365 | 143s
+ep 12 loss=0.04302 | 154s
+ep 13 loss=0.04367 | 167s
+ep 14 loss=0.04352 | 179s
+saved checkpoints/ra_memory_attn.pt
+DONE
